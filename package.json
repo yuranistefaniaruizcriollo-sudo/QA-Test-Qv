@@ -1,0 +1,16 @@
+{
+  "name": "prueba-qv",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "cucumber-js",
+    "test:cuenta": "cucumber-js --tags @cuenta",
+    "test:modulos": "cucumber-js --tags @modulos",
+    "test:compra": "cucumber-js --tags @compra"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "12.9.0",
+    "@playwright/test": "1.66.1",
+    "tsx": "4.23.18"
+  }
+}
