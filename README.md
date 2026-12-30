@@ -1,30 +1,29 @@
-# Prueba-Qv: automatización de bon-bonite.com
-
-Pruebas con Playwright, TypeScript y Cucumber (Gherkin en español), con Page Object Model separado por capas.
-
-## Ejecutar
+## Instalar
 
 Requiere Node.js 20 o superior y conexión desde Colombia.
 
 ```
 npm install
 npx playwright install chromium
-npm test
 ```
 
-Por escenario: `npm run test:cuenta`, `npm run test:modulos` o `npm run test:compra`.
+## Ejecutar
+
+| Comando | Qué ejecuta |
+| --- | --- |
+| `npm run test:cuenta` | Registro y modificación de datos |
+| `npm run test:modulos` | Los 8 módulos |
+| `npm run test:compra` | Compra hasta el paso de pago |
+| `npm test` | Todo |
+
+Para un solo escenario se usa una palabra de su título:
+
+```
+npx cucumber-js --name Registro
+```
 
 El resultado queda en `reports/reporte.html`, con una captura por escenario.
 
-## Carpetas
+## Si aparece "AMBIENTE" (403)
 
-| Carpeta | Contenido |
-| --- | --- |
-| `features` | Los escenarios en Gherkin |
-| `steps` | Conecta cada frase del feature con el código. `hooks.ts` abre y cierra el navegador |
-| `actions` | Lo que hace el usuario |
-| `validations` | Lo que se comprueba |
-| `locators` | Cómo se encuentra cada elemento |
-| `data` | Datos de prueba |
-
-La compra llega hasta el paso de pago y no confirma la orden, porque el sitio es producción.
+El sitio bloquea la conexión por un rato cuando recibe muchas visitas seguidas. No es una falla de la prueba. Se recomienda ejecutar por grupos, con unos minutos entre uno y otro, en lugar de `npm test`.
